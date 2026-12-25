@@ -1,0 +1,40 @@
+{
+  "name": "agent-orchestration-patterns",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "server",
+    "frontend",
+    "patterns/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:frontend\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "tsc --build && npm run build --workspace=frontend",
+    "build:server": "tsc --build",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build:demo": "npm run build --workspace=frontend -- --mode demo",
+    "typecheck": "tsc --build && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p frontend/tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.15.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.30.0",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

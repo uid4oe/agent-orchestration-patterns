@@ -1,0 +1,20 @@
+{
+  "name": "@agent-patterns/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.150",
+    "@ai-sdk/google": "^3.0.156",
+    "@ai-sdk/openai": "^3.0.150",
+    "ai": "^6.0.352",
+    "langfuse": "^3.39.2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@agent-patterns/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --conditions=source src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@agent-patterns/core": "*",
+    "@agent-patterns/router": "*",
+    "@agent-patterns/pipeline": "*",
+    "@agent-patterns/supervisor": "*",
+    "@agent-patterns/debate": "*",
+    "@agent-patterns/swarm": "*",
+    "@agent-patterns/map-reduce": "*",
+    "@agent-patterns/reflection": "*",
+    "express": "^5.3.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/cors": "^2.8.17",
+    "tsx": "^4.23.16"
+  }
+}

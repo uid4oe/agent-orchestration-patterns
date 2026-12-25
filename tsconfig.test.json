@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": {
+      "@agent-patterns/core": ["./packages/core/src/index.ts"],
+      "@agent-patterns/router": ["./patterns/router/src/index.ts"],
+      "@agent-patterns/pipeline": ["./patterns/pipeline/src/index.ts"],
+      "@agent-patterns/supervisor": ["./patterns/supervisor/src/index.ts"],
+      "@agent-patterns/debate": ["./patterns/debate/src/index.ts"],
+      "@agent-patterns/swarm": ["./patterns/swarm/src/index.ts"],
+      "@agent-patterns/map-reduce": ["./patterns/map-reduce/src/index.ts"],
+      "@agent-patterns/reflection": ["./patterns/reflection/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/core/src/__tests__/**/*.ts",
+    "server/src/__tests__/**/*.ts",
+    "patterns/*/src/__tests__/**/*.ts"
+  ]
+}

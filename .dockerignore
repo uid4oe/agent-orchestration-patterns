@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/.vite
+**/*.md
+**/.DS_Store
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+docs
+coverage
+.turbo
+.github

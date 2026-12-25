@@ -1,0 +1,878 @@
+export type DiagramNodeKind = "terminal" | "agent";
+
+export interface DiagramCluster {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface DiagramNode {
+  id: string;
+  label: string;
+  sublabel?: string;
+  kind: DiagramNodeKind;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface DiagramEdge {
+  id: string;
+  from: string;
+  to: string;
+  path: string;
+  label?: string;
+  labelX?: number;
+  labelY?: number;
+  labelWidth?: number;
+  bidirectional?: boolean;
+}
+
+export interface PatternDiagramSpec {
+  pattern: string;
+  width: number;
+  height: number;
+  clusters: readonly DiagramCluster[];
+  nodes: readonly DiagramNode[];
+  edges: readonly DiagramEdge[];
+}
+
+const routerDiagram: PatternDiagramSpec = {
+  pattern: "router",
+  width: 728,
+  height: 240,
+  clusters: [],
+  nodes: [
+    {
+      id: "Input",
+      label: "User Input",
+      kind: "terminal",
+      x: 20,
+      y: 100,
+      width: 96,
+      height: 40,
+    },
+    {
+      id: "router",
+      label: "Router",
+      sublabel: "classifier",
+      kind: "agent",
+      x: 152,
+      y: 94,
+      width: 116,
+      height: 52,
+    },
+    {
+      id: "billing",
+      label: "Billing",
+      sublabel: "specialist",
+      kind: "agent",
+      x: 424,
+      y: 22,
+      width: 118,
+      height: 52,
+    },
+    {
+      id: "technical",
+      label: "Technical",
+      sublabel: "specialist",
+      kind: "agent",
+      x: 424,
+      y: 94,
+      width: 118,
+      height: 52,
+    },
+    {
+      id: "general",
+      label: "General",
+      sublabel: "specialist",
+      kind: "agent",
+      x: 424,
+      y: 166,
+      width: 118,
+      height: 52,
+    },
+    {
+      id: "Output",
+      label: "Response",
+      kind: "terminal",
+      x: 614,
+      y: 100,
+      width: 92,
+      height: 40,
+    },
+  ],
+  edges: [
+    {
+      id: "input-router",
+      from: "Input",
+      to: "router",
+      path: "M 116 120 L 150 120",
+    },
+    {
+      id: "router-billing",
+      from: "router",
+      to: "billing",
+      path: "M 268 106 C 304 106, 304 48, 336 48 L 422 48",
+      label: "BILLING",
+      labelX: 375,
+      labelY: 48,
+      labelWidth: 66,
+    },
+    {
+      id: "router-technical",
+      from: "router",
+      to: "technical",
+      path: "M 268 120 L 422 120",
+      label: "TECHNICAL",
+      labelX: 368,
+      labelY: 120,
+      labelWidth: 82,
+    },
+    {
+      id: "router-general",
+      from: "router",
+      to: "general",
+      path: "M 268 134 C 304 134, 304 192, 336 192 L 422 192",
+      label: "GENERAL",
+      labelX: 375,
+      labelY: 192,
+      labelWidth: 70,
+    },
+    {
+      id: "billing-output",
+      from: "billing",
+      to: "Output",
+      path: "M 542 48 C 578 48, 578 106, 612 106",
+    },
+    {
+      id: "technical-output",
+      from: "technical",
+      to: "Output",
+      path: "M 542 120 L 612 120",
+    },
+    {
+      id: "general-output",
+      from: "general",
+      to: "Output",
+      path: "M 542 192 C 578 192, 578 134, 612 134",
+    },
+  ],
+};
+
+const pipelineDiagram: PatternDiagramSpec = {
+  pattern: "pipeline",
+  width: 978,
+  height: 124,
+  clusters: [],
+  nodes: [
+    {
+      id: "Input",
+      label: "User Input",
+      kind: "terminal",
+      x: 20,
+      y: 42,
+      width: 92,
+      height: 40,
+    },
+    {
+      id: "researcher",
+      label: "Researcher",
+      sublabel: "research expert",
+      kind: "agent",
+      x: 144,
+      y: 36,
+      width: 128,
+      height: 52,
+    },
+    {
+      id: "writer",
+      label: "Writer",
+      sublabel: "content writer",
+      kind: "agent",
+      x: 436,
+      y: 36,
+      width: 122,
+      height: 52,
+    },
+    {
+      id: "editor",
+      label: "Editor",
+      sublabel: "editor",
+      kind: "agent",
+      x: 722,
+      y: 36,
+      width: 104,
+      height: 52,
+    },
+    {
+      id: "Output",
+      label: "Final Output",
+      kind: "terminal",
+      x: 858,
+      y: 42,
+      width: 100,
+      height: 40,
+    },
+  ],
+  edges: [
+    {
+      id: "input-researcher",
+      from: "Input",
+      to: "researcher",
+      path: "M 112 62 L 142 62",
+    },
+    {
+      id: "researcher-writer",
+      from: "researcher",
+      to: "writer",
+      path: "M 272 62 L 434 62",
+      label: "passing to next stage",
+      labelX: 353,
+      labelY: 62,
+      labelWidth: 136,
+    },
+    {
+      id: "writer-editor",
+      from: "writer",
+      to: "editor",
+      path: "M 558 62 L 720 62",
+      label: "passing to next stage",
+      labelX: 639,
+      labelY: 62,
+      labelWidth: 136,
+    },
+    {
+      id: "editor-output",
+      from: "editor",
+      to: "Output",
+      path: "M 826 62 L 856 62",
+    },
+  ],
+};
+
+const supervisorDiagram: PatternDiagramSpec = {
+  pattern: "supervisor",
+  width: 1042,
+  height: 314,
+  clusters: [
+    {
+      id: "Workers",
+      label: "Specialized Workers",
+      x: 356,
+      y: 20,
+      width: 184,
+      height: 226,
+    },
+  ],
+  nodes: [
+    {
+      id: "Input",
+      label: "User Input",
+      kind: "terminal",
+      x: 20,
+      y: 120,
+      width: 92,
+      height: 40,
+    },
+    {
+      id: "supervisor",
+      label: "Supervisor",
+      sublabel: "planner",
+      kind: "agent",
+      x: 142,
+      y: 114,
+      width: 116,
+      height: 52,
+    },
+    {
+      id: "search",
+      label: "Search",
+      sublabel: "information gatherer",
+      kind: "agent",
+      x: 372,
+      y: 50,
+      width: 152,
+      height: 52,
+    },
+    {
+      id: "analysis",
+      label: "Analysis",
+      sublabel: "analyst",
+      kind: "agent",
+      x: 372,
+      y: 114,
+      width: 152,
+      height: 52,
+    },
+    {
+      id: "summary",
+      label: "Summary",
+      sublabel: "summarizer",
+      kind: "agent",
+      x: 372,
+      y: 178,
+      width: 152,
+      height: 52,
+    },
+    {
+      id: "reviewer",
+      label: "Supervisor",
+      sublabel: "reviewer",
+      kind: "agent",
+      x: 680,
+      y: 114,
+      width: 116,
+      height: 52,
+    },
+    {
+      id: "Output",
+      label: "Final Output",
+      kind: "terminal",
+      x: 922,
+      y: 120,
+      width: 100,
+      height: 40,
+    },
+  ],
+  edges: [
+    {
+      id: "input-supervisor",
+      from: "Input",
+      to: "supervisor",
+      path: "M 112 140 L 140 140",
+    },
+    {
+      id: "supervisor-workers",
+      from: "supervisor",
+      to: "Workers",
+      path: "M 258 140 L 354 140",
+      label: "Dispatch",
+      labelX: 306,
+      labelY: 140,
+      labelWidth: 68,
+    },
+    {
+      id: "workers-reviewer",
+      from: "Workers",
+      to: "reviewer",
+      path: "M 540 140 L 678 140",
+      label: "Reviewing output",
+      labelX: 609,
+      labelY: 140,
+      labelWidth: 112,
+    },
+    {
+      id: "reviewer-output",
+      from: "reviewer",
+      to: "Output",
+      path: "M 796 140 L 920 140",
+      label: "adequate: true",
+      labelX: 858,
+      labelY: 140,
+      labelWidth: 98,
+    },
+    {
+      id: "reviewer-workers-retry",
+      from: "reviewer",
+      to: "Workers",
+      path: "M 738 166 L 738 264 Q 738 282, 720 282 L 466 282 Q 448 282, 448 264 L 448 248",
+      label: "Retry with Feedback",
+      labelX: 593,
+      labelY: 282,
+      labelWidth: 128,
+    },
+  ],
+};
+
+const debateDiagram: PatternDiagramSpec = {
+  pattern: "debate",
+  width: 940,
+  height: 162,
+  clusters: [],
+  nodes: [
+    {
+      id: "Input",
+      label: "Thesis",
+      kind: "terminal",
+      x: 20,
+      y: 38,
+      width: 80,
+      height: 40,
+    },
+    {
+      id: "bull",
+      label: "Bull",
+      sublabel: "debater FOR",
+      kind: "agent",
+      x: 132,
+      y: 32,
+      width: 122,
+      height: 52,
+    },
+    {
+      id: "bear",
+      label: "Bear",
+      sublabel: "debater AGAINST",
+      kind: "agent",
+      x: 400,
+      y: 32,
+      width: 134,
+      height: 52,
+    },
+    {
+      id: "judge",
+      label: "Judge",
+      sublabel: "verdict",
+      kind: "agent",
+      x: 670,
+      y: 32,
+      width: 110,
+      height: 52,
+    },
+    {
+      id: "Output",
+      label: "Final Verdict",
+      kind: "terminal",
+      x: 812,
+      y: 38,
+      width: 108,
+      height: 40,
+    },
+  ],
+  edges: [
+    {
+      id: "input-bull",
+      from: "Input",
+      to: "bull",
+      path: "M 100 58 L 130 58",
+    },
+    {
+      id: "bull-bear",
+      from: "bull",
+      to: "bear",
+      path: "M 254 58 L 398 58",
+      label: "round 1 / round 2",
+      labelX: 326,
+      labelY: 58,
+      labelWidth: 116,
+    },
+    {
+      id: "bear-bull",
+      from: "bear",
+      to: "bull",
+      path: "M 467 84 L 467 112 Q 467 128, 451 128 L 209 128 Q 193 128, 193 112 L 193 86",
+      label: "next round",
+      labelX: 330,
+      labelY: 128,
+      labelWidth: 80,
+    },
+    {
+      id: "bear-judge",
+      from: "bear",
+      to: "judge",
+      path: "M 534 58 L 668 58",
+      label: "debate complete",
+      labelX: 601,
+      labelY: 58,
+      labelWidth: 108,
+    },
+    {
+      id: "judge-output",
+      from: "judge",
+      to: "Output",
+      path: "M 780 58 L 810 58",
+    },
+  ],
+};
+
+const swarmDiagram: PatternDiagramSpec = {
+  pattern: "swarm",
+  width: 800,
+  height: 340,
+  clusters: [
+    {
+      id: "Specialists",
+      label: "Self-Organizing Specialists",
+      x: 390,
+      y: 66,
+      width: 194,
+      height: 252,
+    },
+  ],
+  nodes: [
+    {
+      id: "Input",
+      label: "Customer Query",
+      kind: "terminal",
+      x: 20,
+      y: 179,
+      width: 122,
+      height: 40,
+    },
+    {
+      id: "triage",
+      label: "Triage",
+      sublabel: "entry agent",
+      kind: "agent",
+      x: 172,
+      y: 173,
+      width: 114,
+      height: 52,
+    },
+    {
+      id: "billing",
+      label: "Billing",
+      sublabel: "specialist",
+      kind: "agent",
+      x: 408,
+      y: 98,
+      width: 122,
+      height: 50,
+    },
+    {
+      id: "support",
+      label: "Support",
+      sublabel: "specialist",
+      kind: "agent",
+      x: 408,
+      y: 174,
+      width: 122,
+      height: 50,
+    },
+    {
+      id: "sales",
+      label: "Sales",
+      sublabel: "specialist",
+      kind: "agent",
+      x: 408,
+      y: 250,
+      width: 122,
+      height: 50,
+    },
+    {
+      id: "Output",
+      label: "Response",
+      kind: "terminal",
+      x: 688,
+      y: 179,
+      width: 92,
+      height: 40,
+    },
+  ],
+  edges: [
+    {
+      id: "input-triage",
+      from: "Input",
+      to: "triage",
+      path: "M 142 199 L 170 199",
+    },
+    {
+      id: "triage-output",
+      from: "triage",
+      to: "Output",
+      path: "M 229 173 L 229 50 Q 229 32, 247 32 L 716 32 Q 734 32, 734 50 L 734 177",
+      label: "direct answer",
+      labelX: 487,
+      labelY: 32,
+      labelWidth: 94,
+    },
+    {
+      id: "triage-specialists",
+      from: "triage",
+      to: "Specialists",
+      path: "M 286 199 L 388 199",
+      label: "handoff",
+      labelX: 337,
+      labelY: 199,
+      labelWidth: 66,
+    },
+    {
+      id: "billing-support",
+      from: "billing",
+      to: "support",
+      path: "M 469 150 L 469 172",
+      bidirectional: true,
+    },
+    {
+      id: "support-sales",
+      from: "support",
+      to: "sales",
+      path: "M 469 226 L 469 248",
+      bidirectional: true,
+    },
+    {
+      id: "billing-sales",
+      from: "billing",
+      to: "sales",
+      path: "M 532 123 C 568 123, 568 275, 532 275",
+      bidirectional: true,
+    },
+    {
+      id: "specialists-output",
+      from: "Specialists",
+      to: "Output",
+      path: "M 584 199 L 686 199",
+      label: "resolved",
+      labelX: 635,
+      labelY: 199,
+      labelWidth: 70,
+    },
+  ],
+};
+
+const mapReduceDiagram: PatternDiagramSpec = {
+  pattern: "map-reduce",
+  width: 952,
+  height: 270,
+  clusters: [
+    {
+      id: "ParallelMappers",
+      label: "Parallel Mappers",
+      x: 432,
+      y: 20,
+      width: 148,
+      height: 230,
+    },
+  ],
+  nodes: [
+    {
+      id: "Input",
+      label: "User Input",
+      kind: "terminal",
+      x: 20,
+      y: 122,
+      width: 92,
+      height: 40,
+    },
+    {
+      id: "splitter",
+      label: "Splitter",
+      sublabel: "splitter",
+      kind: "agent",
+      x: 142,
+      y: 116,
+      width: 112,
+      height: 52,
+    },
+    {
+      id: "mapper1",
+      label: "Mapper 1",
+      sublabel: "mapper",
+      kind: "agent",
+      x: 448,
+      y: 50,
+      width: 116,
+      height: 52,
+    },
+    {
+      id: "mapper2",
+      label: "Mapper 2",
+      sublabel: "mapper",
+      kind: "agent",
+      x: 448,
+      y: 116,
+      width: 116,
+      height: 52,
+    },
+    {
+      id: "mapper3",
+      label: "Mapper 3",
+      sublabel: "mapper",
+      kind: "agent",
+      x: 448,
+      y: 182,
+      width: 116,
+      height: 52,
+    },
+    {
+      id: "reducer",
+      label: "Reducer",
+      sublabel: "reducer",
+      kind: "agent",
+      x: 648,
+      y: 116,
+      width: 112,
+      height: 52,
+    },
+    {
+      id: "Output",
+      label: "Synthesized Output",
+      kind: "terminal",
+      x: 790,
+      y: 122,
+      width: 142,
+      height: 40,
+    },
+  ],
+  edges: [
+    {
+      id: "input-splitter",
+      from: "Input",
+      to: "splitter",
+      path: "M 112 142 L 140 142",
+    },
+    {
+      id: "splitter-mapper1",
+      from: "splitter",
+      to: "mapper1",
+      path: "M 254 128 C 288 128, 288 76, 318 76 L 446 76",
+      label: "subtask 1 of 3",
+      labelX: 372,
+      labelY: 76,
+      labelWidth: 98,
+    },
+    {
+      id: "splitter-mapper2",
+      from: "splitter",
+      to: "mapper2",
+      path: "M 254 142 L 446 142",
+      label: "subtask 2 of 3",
+      labelX: 372,
+      labelY: 142,
+      labelWidth: 98,
+    },
+    {
+      id: "splitter-mapper3",
+      from: "splitter",
+      to: "mapper3",
+      path: "M 254 156 C 288 156, 288 208, 318 208 L 446 208",
+      label: "subtask 3 of 3",
+      labelX: 372,
+      labelY: 208,
+      labelWidth: 98,
+    },
+    {
+      id: "mapper1-reducer",
+      from: "mapper1",
+      to: "reducer",
+      path: "M 564 76 C 608 76, 608 128, 646 128",
+    },
+    {
+      id: "mapper2-reducer",
+      from: "mapper2",
+      to: "reducer",
+      path: "M 564 142 L 646 142",
+    },
+    {
+      id: "mapper3-reducer",
+      from: "mapper3",
+      to: "reducer",
+      path: "M 564 208 C 608 208, 608 156, 646 156",
+    },
+    {
+      id: "reducer-output",
+      from: "reducer",
+      to: "Output",
+      path: "M 760 142 L 788 142",
+    },
+  ],
+};
+
+const reflectionDiagram: PatternDiagramSpec = {
+  pattern: "reflection",
+  width: 844,
+  height: 162,
+  clusters: [],
+  nodes: [
+    {
+      id: "Input",
+      label: "User Request",
+      kind: "terminal",
+      x: 20,
+      y: 38,
+      width: 104,
+      height: 40,
+    },
+    {
+      id: "generator",
+      label: "Generator",
+      sublabel: "content generator",
+      kind: "agent",
+      x: 156,
+      y: 32,
+      width: 138,
+      height: 52,
+    },
+    {
+      id: "critic",
+      label: "Critic",
+      sublabel: "content critic",
+      kind: "agent",
+      x: 472,
+      y: 32,
+      width: 126,
+      height: 52,
+    },
+    {
+      id: "Output",
+      label: "Final Output",
+      kind: "terminal",
+      x: 720,
+      y: 38,
+      width: 104,
+      height: 40,
+    },
+  ],
+  edges: [
+    {
+      id: "input-generator",
+      from: "Input",
+      to: "generator",
+      path: "M 124 58 L 154 58",
+    },
+    {
+      id: "generator-critic",
+      from: "generator",
+      to: "critic",
+      path: "M 294 58 L 470 58",
+      label: "iteration N \u2014 reviewing",
+      labelX: 382,
+      labelY: 58,
+      labelWidth: 150,
+    },
+    {
+      id: "critic-output",
+      from: "critic",
+      to: "Output",
+      path: "M 598 58 L 718 58",
+      label: "verdict: pass",
+      labelX: 658,
+      labelY: 58,
+      labelWidth: 94,
+    },
+    {
+      id: "critic-generator",
+      from: "critic",
+      to: "generator",
+      path: "M 535 84 L 535 112 Q 535 128, 519 128 L 241 128 Q 225 128, 225 112 L 225 86",
+      label: "verdict: revise",
+      labelX: 380,
+      labelY: 128,
+      labelWidth: 104,
+    },
+  ],
+};
+
+export const PATTERN_DIAGRAMS: Record<string, PatternDiagramSpec> = {
+  router: routerDiagram,
+  pipeline: pipelineDiagram,
+  supervisor: supervisorDiagram,
+  debate: debateDiagram,
+  swarm: swarmDiagram,
+  "map-reduce": mapReduceDiagram,
+  reflection: reflectionDiagram,
+};
+
+export function getPatternDiagram(
+  patternName: string,
+): PatternDiagramSpec | undefined {
+  if (!patternName || !Object.hasOwn(PATTERN_DIAGRAMS, patternName)) {
+    return undefined;
+  }
+  return PATTERN_DIAGRAMS[patternName];
+}
